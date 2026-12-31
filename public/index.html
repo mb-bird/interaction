@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>感知实验室 · Zasmia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="用手势、体感与触摸探索三种实时生成的数字世界。">
+<link rel="icon" href="shared/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script defer src="shared/analytics.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✳</span>Zasmia <span>/ LAB</span></a><a class="back" href="/#experiments">返回数字花园 ↗</a></header>
+<main>
+  <section class="intro">
+    <div><div class="eyebrow"><i></i> SENSORY LAB · 交互实验</div><h1>万物<span>有感。</span></h1></div>
+    <p>手心藏着星光，指尖掀起潮汐。<br>用你的动作，唤醒三个微型世界。</p>
+  </section>
+  <nav class="worlds" aria-label="选择实验">
+    <button class="world chosen" data-world="magic" aria-pressed="true"><span class="mini magic"><b>✧</b></span><span><small>01 / SPECTRA</small><strong>体感魔法</strong></span><span class="arrow">↗</span></button>
+    <button class="world" data-world="gravity" aria-pressed="false"><span class="mini gravity"><b></b></span><span><small>02 / ORBIT</small><strong>引力宇宙</strong></span><span class="arrow">↗</span></button>
+    <button class="world" data-world="ocean" aria-pressed="false"><span class="mini ocean"><b>≈</b></span><span><small>03 / TIDE</small><strong>口袋海洋</strong></span><span class="arrow">↗</span></button>
+  </nav>
+  <section class="lab" aria-label="互动场景">
+    <div class="stage" id="stage">
+      <canvas id="canvas" tabindex="0" aria-label="交互画布，方向键移动，空格触发效果"></canvas>
+      <div class="stage-top"><div><div class="scene-num" id="scene-num">01 — SPECTRA</div><h2 id="scene-name">体感魔法实验室</h2></div><div class="live"><i></i><span id="status" role="status">触控已就绪</span></div></div>
+      <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="camera" id="camera" hidden><video id="video" playsinline muted></video><span id="tracking">等待手势</span></div>
+      <button class="fullscreen" id="fullscreen" title="全屏" aria-label="全屏">⛶</button>
+      <div class="stage-bottom"><span id="scene-caption">光随手而动</span><span>LIVE GENERATIVE ART</span></div>
+    </div>
+    <aside class="controls">
+      <div class="control-title"><small>INPUT SOURCE</small><h2>选择感知方式</h2></div>
+      <div class="inputs" aria-label="输入方式">
+        <button data-input="pointer" class="selected" aria-pressed="true"><span class="icon">◎</span><span><b>鼠标 / 触摸</b><small>移动、点击与拖拽</small></span><span class="check">✓</span></button>
+        <button data-input="camera" aria-pressed="false"><span class="icon">⌖</span><span><b>摄像头手势</b><small>挥手与指尖捏合</small></span><span class="check">✓</span></button>
+        <button data-input="motion" aria-pressed="false"><span class="icon">◇</span><span><b>手机体感</b><small>倾斜与轻轻摇晃</small></span><span class="check">✓</span></button>
+      </div>
+      <div class="guide"><div class="eyebrow">HOW TO PLAY</div><p id="guide">移动光点，牵引魔法粒子。按住蓄力，松开时释放光爆。</p></div>
+      <div class="actions"><button id="effect" class="primary">释放魔法 <span>✧</span></button><button id="reset" class="secondary" title="重置场景">↻ <span>重置</span></button></div>
+      <button id="calibrate" class="secondary" hidden>重新校准体感</button>
+      <p class="privacy">摄像头在授权后启动，手势在设备端处理。<br>手机体感需支持传感器的安全网页环境。</p>
+    </aside>
+  </section>
+  <footer><span>由 Zasmia 的数字花园生长而来。</span><span>三个世界 · 无限种动作</span></footer>
+</main>
+</body>
+</html>
